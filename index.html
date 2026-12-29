@@ -792,6 +792,154 @@
     color: var(--text);
   }
 
+  .edu-lead {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 6px 0 14px;
+  }
+
+  .edu-lead strong {
+    color: var(--navy);
+  }
+
+  .activity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .activity-card {
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1.5px solid #E2E8F0;
+    background: #F8FAFC;
+  }
+
+  .activity-card.normal {
+    background: #F0FDFA;
+    border-color: #99F6E4;
+  }
+
+  .activity-card.active {
+    background: #FFF7ED;
+    border-color: #FED7AA;
+  }
+
+  .activity-icon {
+    width: 34px;
+    height: 34px;
+    margin: 0 auto 6px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .activity-card.normal .activity-icon {
+    background: #CCFBF1;
+    color: #0F766E;
+  }
+
+  .activity-card.active .activity-icon {
+    background: #FFEDD5;
+    color: #C2410C;
+  }
+
+  .activity-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .activity-time {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .activity-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .formula-box {
+    background: #F0FDFA;
+    border: 1px solid #CCFBF1;
+    border-left: 4px solid var(--teal);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 10px 0 12px;
+  }
+
+  .formula-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .formula-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .formula-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .formula-pill {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .formula-result {
+    background: var(--teal);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+
+  .formula-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+
+  .edu-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    color: var(--navy);
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
   .detail-nav {
     display: flex;
     gap: 10px;
@@ -1248,8 +1396,8 @@
     {
       id: 3,
       title: "Kebiasaan Minum Teratur",
-      sub: "Jadwal 3 jam bersama botol ini",
-      detailSub: "Jadwal 3 Jam Bersama Botol",
+      sub: "Atur alarm sesuai aktivitas harian",
+      detailSub: "Cara Mengatur Alarm Pengingat",
       danger: false,
       icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M5 3L2 6m20 0l-3-3"/></svg>`,
       visual: `
@@ -1261,15 +1409,53 @@
           <div class="time-chip">${miniGlassSvg}18.00</div>
           <div class="time-chip">${miniGlassSvg}21.00</div>
         </div>
-        <div class="chip-caption">6x minum (300–350 ml) = ±2 Liter</div>`,
+        <div class="chip-caption">Anjuran normal: 6x minum (300-350 ml) = ±2 liter/hari</div>`,
       body: `
-        <h3>Yuk, mulai membangun kebiasaan minum air secara teratur bersama botol ini!</h3>
-        <ul>
-          <li>Botol akan berbunyi setiap 3 jam sebagai pengingat. Kamu juga bisa mengatur sendiri waktu alarmnya.</li>
-          <li>Setiap kali alarm berbunyi, minumlah sekitar 300–350 ml atau kurang lebih 1 gelas besar.</li>
-          <li>Atur alarm pada jam-jam kamu terjaga, misalnya pukul 06.00, 09.00, 12.00, 15.00, 18.00, dan 21.00. Dengan 6 kali minum, kebutuhan sekitar 2 liter sehari dapat terpenuhi.</li>
-          <li>Tambah minummu saat cuaca panas, setelah berolahraga, atau saat banyak berkeringat.</li>
-        </ul>`
+        <h3>Yuk atur jadwal minum sesuai aktivitasmu!</h3>
+        <p class="edu-lead">Kamu bebas mengatur jeda pengingat lewat menu <strong>Atur Alarm (menit)</strong> sesuai kegiatan yang lagi dijalani.</p>
+
+        <div class="activity-grid">
+          <div class="activity-card normal">
+            <div class="activity-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+            </div>
+            <div class="activity-name">Kerja / Santai</div>
+            <div class="activity-time">2 - 3 jam</div>
+            <div class="activity-sub">120 - 180 menit</div>
+          </div>
+          <div class="activity-card active">
+            <div class="activity-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="activity-name">Olahraga / Panas</div>
+            <div class="activity-time">30 - 60 menit</div>
+            <div class="activity-sub">Lebih sering</div>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div class="formula-title">Cara hitung jeda alarm minimal</div>
+          <div class="formula-row">
+            <span class="formula-pill">2.000 ml</span>
+            <span>÷</span>
+            <span class="formula-pill">350 ml</span>
+            <span>=</span>
+            <span class="formula-result">6x minum</span>
+          </div>
+          <div class="formula-row">
+            <span class="formula-pill">15 jam aktif</span>
+            <span>÷</span>
+            <span class="formula-pill">6x</span>
+            <span>=</span>
+            <span class="formula-result">2,5 jam sekali</span>
+          </div>
+          <div class="formula-note">Contoh untuk jam aktif 06.00 sampai 21.00 (15 jam). Hasilnya sekitar 150 menit sekali.</div>
+        </div>
+
+        <div class="edu-note">
+          <span style="font-size:15px;line-height:1.2;">💡</span>
+          <span>Biar kebutuhan air dan mineral tetap aman, atur jeda <strong>maksimal 3 jam sekali</strong> dan jangan tunggu haus dulu baru minum.</span>
+        </div>`
     },
     {
       id: 4,
