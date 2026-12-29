@@ -405,6 +405,40 @@
     background: #FFFFFF;
   }
 
+  .tare-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .btn-tare {
+    border: 1.5px solid var(--teal);
+    border-radius: 14px;
+    padding: 11px 16px;
+    background: #F0FDFA;
+    color: var(--teal);
+    font-size: 14.5px;
+    font-weight: 700;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn-tare:active {
+    transform: scale(0.97);
+    background: #CCFBF1;
+  }
+
+  .btn-tare:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
   .btn-confirm {
     border: none;
     border-radius: 14px;
@@ -994,6 +1028,24 @@
           </div>
         </div>
 
+        <!-- Card 4: Set Berat (Tare Load Cell) -->
+        <div class="card">
+          <div class="tare-row">
+            <div>
+              <div class="alarm-label" style="margin-bottom:2px;">Kalibrasi Timbangan</div>
+              <div class="card-sub">Nolkan bacaan load cell (tare)</div>
+            </div>
+            <button id="btn-tare" class="btn-tare" onclick="kirimTare()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3"/>
+                <path d="M5.6 8h12.8l2 11a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2l2-11z"/>
+                <circle cx="12" cy="14" r="2.2"/>
+              </svg>
+              Set Berat
+            </button>
+          </div>
+        </div>
+
         <!-- Bottom CTA: Edukasi Hidrasi -->
         <button class="edu-banner" onclick="showPage('page-edu-menu')">
           <div style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
@@ -1083,6 +1135,7 @@
   const FIREBASE_DETIK_URL = `${FIREBASE_BASE}/detik.json`;
   const FIREBASE_RESTART_URL = `${FIREBASE_BASE}/restart.json`;
   const FIREBASE_ALARM_URL = `${FIREBASE_BASE}/alarm.json`;
+  const FIREBASE_TARE_URL = `${FIREBASE_BASE}/tare.json`;
 
   // ====== DATA EDUKASI LENGKAP ======
   const glassSvg = `<svg width="20" height="24" viewBox="0 0 24 28" fill="none"><path d="M4 3h16l-1.8 20a2 2 0 0 1-2 1.8H7.8a2 2 0 0 1-2-1.8L4 3z" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.8"/><path d="M5.2 12h13.6l-.9 10.5a1 1 0 0 1-1 .9H7.1a1 1 0 0 1-1-.9L5.2 12z" fill="#38BDF8"/></svg>`;
@@ -1582,6 +1635,28 @@
     }
 
     syncInterval = setInterval(clockSync, 2000);
+  }
+
+  // ====== Set Berat / Tare Load Cell ======
+  // PUT 1 ke /timer/tare.json -> WeMos menjalankan scale.tare() lalu mengembalikan ke 0
+  async function kirimTare() {
+    const btn = document.getElementById("btn-tare");
+    if (btn) btn.disabled = true;
+    try {
+      const res = await fetch(FIREBASE_TARE_URL, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: "1"
+      });
+      if (!res.ok) throw new Error("Gagal PUT tare");
+      showToast("Perintah Set Berat (tare) dikirim ke ESP");
+    } catch (err) {
+      showToast("Gagal mengirim Set Berat ke Firebase");
+    } finally {
+      setTimeout(() => {
+        if (btn) btn.disabled = false;
+      }, 1500);
+    }
   }
 
   renderEduMenu();
